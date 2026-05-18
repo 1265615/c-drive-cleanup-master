@@ -1,0 +1,4 @@
+interface:
+  display_name: "c盘清理大师"
+  short_description: "分析 Windows C 盘异常增长并按风险分级给出清理建议"
+  default_prompt: "Analyze Windows C drive growth, build a size tree, compute recent growth over 3-7 days, cluster file types, correlate active processes and configs, and produce a cleanup plan with recycle-bin-first safety rules."
