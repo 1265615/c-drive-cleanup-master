@@ -50,6 +50,35 @@
 
 如果你想把它作为本地 skill 使用，把整个目录放到你的 skills 目录下即可。
 
+## 快速安装
+
+### 方式 1：直接下载仓库后复制
+
+把仓库里的 `c-drive-cleanup-master` 目录放到你的 skill 根目录：
+
+```text
+~/.codex/skills/c-drive-cleanup-master/
+```
+
+确认目录里至少有这些文件：
+
+```text
+c-drive-cleanup-master/
+├─ SKILL.md
+├─ agents/openai.yaml
+├─ scripts/analyze_disk_growth.ps1
+├─ references/cleanup-policy.md
+└─ assets/cleanup-report-template.md
+```
+
+### 方式 2：Git 克隆安装
+
+```bash
+git clone https://github.com/1265615/c-drive-cleanup-master.git
+```
+
+然后把整个目录移动到你的 skill 根目录下。
+
 常见位置示例：
 
 - Codex: `~/.codex/skills/`
@@ -89,6 +118,40 @@
 
 ```text
 只清理低风险缓存，优先回收站
+```
+
+## 在 Codex 里怎么触发
+
+只要你的环境能发现这个 skill，正常提问就可以触发，不需要手动执行脚本。
+
+推荐触发语句：
+
+- `看下最近 C 盘为什么又激增了`
+- `分析一下 Windows C 盘最近 7 天的增长来源`
+- `先做根因分析，再按风险分级告诉我怎么清`
+- `只清理低风险缓存，不要动系统目录`
+
+## 单独运行分析脚本
+
+如果你想先看脚本输出，也可以手动运行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\analyze_disk_growth.ps1 -BasePath 'C:\Users\你的用户名\AppData' -Days 7 -Top 20
+```
+
+常用参数：
+
+- `-BasePath`
+  指定要分析的目录
+- `-Days`
+  指定最近几天增长窗口
+- `-Top`
+  指定输出前多少项
+
+示例：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\analyze_disk_growth.ps1 -BasePath 'C:\Users\hh' -Days 5 -Top 15
 ```
 
 ## 推荐工作流
